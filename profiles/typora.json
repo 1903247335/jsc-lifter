@@ -1,0 +1,20 @@
+{
+  "name": "typora",
+  "description": "Typora-specific profile. Closure-slot signatures and runtime-confirmed backfills discovered by analyzing atom.compiled.dist.jsc (V8 13.4.114.21, Electron 35). Inherits generic Node/Electron rules from base.",
+  "extends": "base",
+  "scope_naming": [
+    {
+      "name": "app",
+      "any_of": ["setting", "execInAll", "curTheme"],
+      "comment": "Typora core app object: exposes settings, per-window exec, theme accessors"
+    }
+  ],
+  "runtime_backfill": [
+    {
+      "from": "Scope[5][2]",
+      "to": "currentThemeName",
+      "evidence": "Stage 3d: compared against menu item labels in markThemeMenuItemChecked; holds the active theme display name",
+      "confidence": "runtime-inferred"
+    }
+  ]
+}

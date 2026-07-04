@@ -1,0 +1,6 @@
+{
+  "File_setTheme_type": "typeof (globalThis.File && File.setTheme)",
+  "File_theme_methods": "(()=>{try{return Object.getOwnPropertyNames(File).filter(k=>/theme/i.test(k))}catch(e){return String(e)}})()",
+  "ClientCommand_keys": "(()=>{try{return Object.keys(window.ClientCommand).slice(0,25)}catch(e){return String(e)}})()",
+  "File_getFileName_hint": "(()=>{try{return Object.getOwnPropertyNames(File).filter(k=>/(save|write|content|export)/i.test(k)).slice(0,15)}catch(e){return String(e)}})()"
+}

@@ -1,0 +1,26 @@
+# Generated pipeline artifacts
+*.raw.js
+*.enhanced.js
+*.refined.js
+*.named.js
+*.final.js
+disasm*.txt
+report*.json
+prompts/
+index.txt
+
+# Large binaries — download per-version from jsc2js releases instead
+d8/
+*.exe
+snapshot_blob.bin
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db

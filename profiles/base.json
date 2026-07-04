@@ -1,0 +1,36 @@
+{
+  "name": "base",
+  "description": "Generic Node.js / Electron closure-slot naming rules. App-agnostic: matches only well-known runtime module signatures. Extend with an app-specific profile that sets \"extends\": \"base\".",
+  "scope_naming": [
+    {
+      "name": "fs",
+      "any_of": ["writeFileSync", "readFileSync", "existsSync", "mkdirSync", "readdirSync", "unlinkSync", "statSync"],
+      "comment": "Node fs module"
+    },
+    {
+      "name": "path",
+      "any_of": ["dirname", "basename", "extname", "resolve", "normalize", "sep"],
+      "comment": "Node path module (note: 'join' alone is ambiguous, require a second member)"
+    },
+    {
+      "name": "childProcess",
+      "any_of": ["execFile", "spawn", "execSync", "spawnSync", "fork"],
+      "comment": "Node child_process"
+    },
+    {
+      "name": "electron",
+      "any_of": ["BrowserWindow", "ipcMain", "ipcRenderer", "webContents", "setJumpList", "setAppUserModelId", "getApplicationMenu", "Menu", "Tray", "dialog", "shell"],
+      "comment": "Electron main/renderer modules"
+    },
+    {
+      "name": "os",
+      "any_of": ["platform", "homedir", "tmpdir", "hostname", "arch"],
+      "comment": "Node os module"
+    }
+  ],
+  "unknown_resolution": {
+    "comment": "Generic JS/DOM semantic patterns. Applied by refine.py in order. These are language-level, not app-level.",
+    "enable": ["replace", "forEach", "emit", "exports"]
+  },
+  "runtime_backfill": []
+}
